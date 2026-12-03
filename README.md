@@ -50,3 +50,12 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in your browser.
+
+
+### 4.Manager login
+email: dhilip22@gmail.com
+pass: 22042008
+
+### 5.Member's login
+email: dharshini28@gmail.com
+pass: 28102006
