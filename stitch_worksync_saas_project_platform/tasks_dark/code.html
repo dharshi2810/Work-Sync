@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks — WorkSync (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#6D28D9',
+        'brand-purple': '#7E22CE',
+        'brand-pink': '#BE185D',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#4338CA',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0E7FF',
+        'on-info-container': '#312E81',
+        'light-primary': '#6D28D9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE9FE',
+        'light-on-primary-container': '#4C1D95',
+        'light-secondary': '#BE185D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCE7F3',
+        'light-on-secondary-container': '#831843',
+        'light-error': '#BE123C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE4E6',
+        'light-on-error-container': '#881337',
+        'light-background': '#F5F2FF',
+        'light-on-background': '#1D1A2B',
+        'light-surface': '#F8F6FF',
+        'light-surface-dim': '#EAE4FA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF8FF',
+        'light-surface-container': '#F2EEFC',
+        'light-surface-container-high': '#EAE3FA',
+        'light-surface-container-highest': '#E1D8F7',
+        'light-on-surface': '#1D1A2B',
+        'light-on-surface-variant': '#5E5873',
+        'light-outline': '#8A83A1',
+        'light-outline-variant': '#E4DDF5',
+        'dark-primary': '#38C99A',
+        'dark-on-primary': '#0B261E',
+        'dark-primary-container': '#184639',
+        'dark-on-primary-container': '#A7F3D0',
+        'dark-secondary': '#D9B76C',
+        'dark-on-secondary': '#2B210B',
+        'dark-secondary-container': '#43361B',
+        'dark-on-secondary-container': '#F6E3B4',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#1E1638',
+        'dark-error': '#FDA4AF',
+        'dark-on-error': '#4C0519',
+        'dark-error-container': '#5C1B29',
+        'dark-on-error-container': '#FFE4E6',
+        'dark-background': '#202329',
+        'dark-on-background': '#E8EDF2',
+        'dark-surface': '#202329',
+        'dark-surface-dim': '#1A1D22',
+        'dark-surface-bright': '#343B46',
+        'dark-surface-container-lowest': '#242830',
+        'dark-surface-container-low': '#292F38',
+        'dark-surface-container': '#2F3640',
+        'dark-surface-container-high': '#373F4B',
+        'dark-surface-container-highest': '#404957',
+        'dark-on-surface': '#E8EDF2',
+        'dark-on-surface-variant': '#9CA6B5',
+        'dark-outline': '#6E7787',
+        'dark-outline-variant': '#363D49',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-dark-surface-dim/50 z-30 hidden md:hidden"></div>
+
+    <aside id="worksync-sidebar" class="fixed md:sticky top-0 left-0 z-40 min-h-[1024px] w-64 bg-light-surface-container-low dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-gutter-md transition-all duration-surface-enter -translate-x-full md:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <a href="../manager-dashboard-dark/ManagerDashboardDark.html" class="flex items-center gap-gutter-sm min-w-0">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+              <defs>
+                <linearGradient id="ws-nav-logo" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7C3AED"></stop>
+                  <stop offset="55%" stop-color="#9333EA"></stop>
+                  <stop offset="100%" stop-color="#EC4899"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M6 10.5L12.6 29.2C13.3 31 15.8 31 16.5 29.2L20 20.6L23.5 29.2C24.2 31 26.7 31 27.4 29.2L34 10.5" stroke="url(#ws-nav-logo)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="sidebar-label min-w-0">
+              <p class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-lg">WorkSync</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">Project Management</p>
+            </div>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">menu_open</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../manager-dashboard-dark/ManagerDashboardDark.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../projects-dark/ProjectsDark.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">folder</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="../tasks-dark/TasksDark.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md bg-gradient-to-r from-brand-violet to-brand-pink text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Tasks</span>
+          </a>
+          <a href="../team-members-dark/TeamMembersDark.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">group</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Team Members</span>
+          </a>
+          <a href="../reports-dark/ReportsDark.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">bar_chart</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../calendar-dark/CalendarDark.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Calendar</span>
+          </a>
+          <a href="../settings-dark/SettingsDark.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <a href="../profile-dark/ProfileDark.html" class="flex items-center gap-gutter-md px-3 py-2 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">person</span>
+          <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Profile</span>
+        </a>
+        <a href="../help-dark/HelpDark.html" class="flex items-center gap-gutter-md px-3 py-2 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">help</span>
+          <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Help</span>
+        </a>
+        <a href="../login-dark/LoginDark.html" class="flex items-center gap-gutter-md px-3 py-2 rounded-md text-light-error dark:text-dark-error hover:bg-light-error-container/50 dark:hover:bg-dark-error-container/30 transition-colors duration-state-change">
+          <span class="material-symbols-outlined shrink-0" style="font-size: 20px;" aria-hidden="true">logout</span>
+          <span class="sidebar-label font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Tasks</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Create, assign and track tasks across projects.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-brand-violet transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">light_mode</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-4 py-2.5 rounded-md bg-gradient-to-r from-brand-violet to-brand-pink text-light-on-primary shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Filters -->
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="relative flex-1 min-w-[240px] max-w-sm">
+          <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-light-outline dark:text-dark-outline" style="font-size: 18px;" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search tasks..." class="w-full pl-10 pr-4 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-brand-violet">
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select aria-label="Filter by project" class="px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <option>All Projects</option>
+            <option>E-Commerce</option>
+            <option>Hospital</option>
+            <option>Student Portal</option>
+          </select>
+          <select aria-label="Filter by status" class="px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <option>All Status</option>
+            <option>In Progress</option>
+            <option>Pending</option>
+            <option>Completed</option>
+          </select>
+          <select aria-label="Filter by priority" class="px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <option>All Priority</option>
+            <option>High</option>
+            <option>Medium</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Tasks Table -->
+      <section>
+        <!-- COMPONENT: table-interactive -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Task Title</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Project</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Assignee</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Priority</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md">Due Date</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <td class="px-4 py-3.5"><a href="../task-details-dark/TaskDetailsDark.html" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-brand-violet" data-design-text-token="title-md">Implement user login</a></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="body-md">E-Commerce</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md"><span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center font-label text-label-sm">PS</span>Priya S</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md">High</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md" data-design-text-token="label-md">In Progress</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"><span data-design-text-token="body-md">Dec 05, 2026</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <td class="px-4 py-3.5"><a href="../task-details-dark/TaskDetailsDark.html" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-brand-violet" data-design-text-token="title-md">Database schema design</a></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="body-md">Hospital</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md"><span class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center font-label text-label-sm">AK</span>Arun K</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md">High</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Pending</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"><span data-design-text-token="body-md">Dec 06, 2026</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <td class="px-4 py-3.5"><a href="../task-details-dark/TaskDetailsDark.html" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-brand-violet" data-design-text-token="title-md">UI responsiveness</a></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="body-md">Student Portal</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md"><span class="w-7 h-7 rounded-full bg-warning-container text-on-warning-container inline-flex items-center justify-center font-label text-label-sm">DV</span>Divya V</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Medium</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md" data-design-text-token="label-md">In Progress</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"><span data-design-text-token="body-md">Dec 07, 2026</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <td class="px-4 py-3.5"><a href="../task-details-dark/TaskDetailsDark.html" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-brand-violet" data-design-text-token="title-md">API testing &amp; bug fixes</a></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="body-md">E-Commerce</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md"><span class="w-7 h-7 rounded-full bg-info-container text-on-info-container inline-flex items-center justify-center font-label text-label-sm">RK</span>Raghav K</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Medium</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Pending</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"><span data-design-text-token="body-md">Dec 08, 2026</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <td class="px-4 py-3.5"><a href="../task-details-dark/TaskDetailsDark.html" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-brand-violet" data-design-text-token="title-md">Role-based access audit</a></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="body-md">Analytics</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md"><span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center font-label text-label-sm">PS</span>Priya S</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md">High</span></td>
+                <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Completed</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"><span data-design-text-token="body-md">Dec 03, 2026</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('worksync-sidebar');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      var collapsed = false;
+
+      function applyTheme(isDark) {
+        if (isDark) { document.documentElement.classList.add('dark'); themeIcon.textContent = 'light_mode'; }
+        else { document.documentElement.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+      }
+      try { if (localStorage.getItem('worksync-theme') === 'light') applyTheme(false); } catch (e) {}
+
+      themeBtn.addEventListener('click', function () {
+        var isDark = !document.documentElement.classList.contains('dark');
+        applyTheme(isDark);
+        try { localStorage.setItem('worksync-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      collapseBtn.addEventListener('click', function () {
+        collapsed = !collapsed;
+        sidebar.classList.toggle('w-64', !collapsed);
+        sidebar.classList.toggle('w-20', collapsed);
+        var labels = sidebar.querySelectorAll('.sidebar-label');
+        for (var i = 0; i < labels.length; i++) { labels[i].classList.toggle('hidden', collapsed); }
+      });
+
+      mobileBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    })();
+  </script>
+
+
+</body></html>
