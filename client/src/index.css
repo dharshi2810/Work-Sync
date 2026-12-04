@@ -14,6 +14,151 @@
   vertical-align: middle;
 }
 
+/* 3D Workspace Stage & Depth (Login Showcase) */
+.stage-perspective {
+  perspective: 1100px;
+  perspective-origin: 50% 48%;
+}
+
+.scene-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.card-3d-extrude {
+  box-shadow:
+    0 20px 38px -10px rgba(84, 37, 168, 0.24),
+    0 4px 0 0 rgba(203, 195, 213, 0.75);
+}
+
+.dark .card-3d-extrude {
+  box-shadow:
+    0 20px 38px -10px rgba(0, 0, 0, 0.55),
+    0 4px 0 0 rgba(74, 68, 83, 0.85);
+}
+
+/* True 3D Angled Laptop Geometry */
+.laptop-3d-wrap {
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(-15deg) rotateZ(1deg);
+}
+
+.laptop-3d-lid {
+  transform-style: preserve-3d;
+  transform-origin: bottom center;
+  transform: rotateX(-5deg);
+  box-shadow:
+    -12px 24px 48px -12px rgba(84, 37, 168, 0.32),
+    0 0 0 1px rgba(129, 72, 232, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.laptop-3d-deck {
+  transform-origin: top center;
+  transform: rotateX(66deg) translateY(-1px);
+  box-shadow:
+    0 26px 42px -10px rgba(29, 26, 34, 0.38),
+    0 5px 0 0 rgba(176, 168, 185, 0.85),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes wsPopIn {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+}
+
+@keyframes wsFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes wsFloatMed {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(3px, -10px, 0);
+  }
+}
+
+@keyframes wsFloatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-3px, 8px, 0);
+  }
+}
+
+@keyframes wsRingProgress84 {
+  from {
+    stroke-dashoffset: 150.8;
+  }
+  to {
+    stroke-dashoffset: 24.1;
+  }
+}
+
+@keyframes wsRingProgress92 {
+  from {
+    stroke-dashoffset: 125.6;
+  }
+  to {
+    stroke-dashoffset: 10.1;
+  }
+}
+
+.animate-pop-1 {
+  animation: wsPopIn 0.6s cubic-bezier(0.2, 0, 0, 1) 0.05s both,
+    wsFloatSlow 6.5s ease-in-out 0.65s infinite;
+}
+
+.animate-pop-2 {
+  animation: wsPopIn 0.6s cubic-bezier(0.2, 0, 0, 1) 0.18s both,
+    wsFloatMed 5.4s ease-in-out 0.78s infinite;
+}
+
+.animate-pop-3 {
+  animation: wsPopIn 0.6s cubic-bezier(0.2, 0, 0, 1) 0.3s both,
+    wsFloatReverse 7s ease-in-out 0.9s infinite;
+}
+
+.animate-pop-4 {
+  animation: wsPopIn 0.6s cubic-bezier(0.2, 0, 0, 1) 0.42s both,
+    wsFloatSlow 6s ease-in-out 1.02s infinite;
+}
+
+.animate-pop-5 {
+  animation: wsPopIn 0.6s cubic-bezier(0.2, 0, 0, 1) 0.54s both,
+    wsFloatMed 5.8s ease-in-out 1.14s infinite;
+}
+
+.ring-84 {
+  stroke-dasharray: 150.8;
+  stroke-dashoffset: 24.1;
+  animation: wsRingProgress84 1.4s cubic-bezier(0.2, 0, 0, 1) 0.3s both;
+}
+
+.ring-92 {
+  stroke-dasharray: 125.6;
+  stroke-dashoffset: 10.1;
+  animation: wsRingProgress92 1.6s cubic-bezier(0.2, 0, 0, 1) 0.4s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -21,5 +166,20 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .animate-pop-1,
+  .animate-pop-2,
+  .animate-pop-3,
+  .animate-pop-4,
+  .animate-pop-5,
+  .ring-84,
+  .ring-92 {
+    animation: none !important;
+  }
+
+  .scene-3d {
+    transition: none !important;
+    transform: none !important;
   }
 }

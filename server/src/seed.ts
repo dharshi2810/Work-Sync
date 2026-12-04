@@ -109,7 +109,7 @@ async function ensureAuthUser(
 
 async function seedDatabase() {
   const supabase = getSupabaseAdmin();
-  console.log('Seeding WorkSync users and 10 sample tasks across 4 projects...');
+  console.log('Seeding WorkSync users and sample projects/tasks across all 4 logins...');
 
   const { data: listData, error: listError } = await supabase.auth.admin.listUsers({
     page: 1,
@@ -161,6 +161,20 @@ async function seedDatabase() {
       status: 'In Progress',
       due_date: '2027-01-05',
       members: [member2Id, member3Id],
+    },
+    {
+      name: 'WorkSync Mobile App',
+      description: 'Cross-platform companion app for push alerts, quick status updates, and offline task viewing.',
+      status: 'In Progress',
+      due_date: '2027-01-12',
+      members: [member1Id, member2Id, member3Id],
+    },
+    {
+      name: 'Cloud Security & Audit',
+      description: 'Automated vulnerability scanning, RBAC policy verification, and SOC2 compliance checks.',
+      status: 'Pending',
+      due_date: '2027-01-19',
+      members: [member1Id, member2Id, member3Id],
     },
   ];
 
@@ -321,6 +335,153 @@ async function seedDatabase() {
       estimated_hours: 4,
       subtasks: [],
     },
+    // Additional rich sample tasks across all 4 logins
+    {
+      title: 'Implement push notification service worker',
+      description: 'Register background service worker for instant task assignment and deadline alerts.',
+      projectName: 'WorkSync Mobile App',
+      assigneeEmail: 'dharshini28@gmail.com',
+      priority: 'High',
+      status: 'In Progress',
+      due_date: '2026-12-07',
+      estimated_hours: 8,
+      subtasks: [
+        'Configure notification permission prompt',
+        'Handle foreground toast fallback',
+      ],
+    },
+    {
+      title: 'Build sprint velocity export modal',
+      description: 'Allow managers to preview and download sprint metrics summary per project.',
+      projectName: 'Analytics Dashboard',
+      assigneeEmail: 'dharshini28@gmail.com',
+      priority: 'Medium',
+      status: 'Pending',
+      due_date: '2026-12-16',
+      estimated_hours: 5,
+      subtasks: ['Add timeframe breakdown preview', 'Format date columns cleanly'],
+    },
+    {
+      title: 'Audit JWT token expiry & refresh edge cases',
+      description: 'Verify automatic session renewal and clean logout redirect across concurrent tabs.',
+      projectName: 'Cloud Security & Audit',
+      assigneeEmail: 'dharshini28@gmail.com',
+      priority: 'High',
+      status: 'Pending',
+      due_date: '2026-12-22',
+      estimated_hours: 6,
+      subtasks: ['Simulate 401 token expiry', 'Confirm saved accounts stay intact on logout'],
+    },
+    {
+      title: 'Develop offline task cache synchronization',
+      description: 'Persist recent assigned tasks locally and sync status updates on reconnect.',
+      projectName: 'WorkSync Mobile App',
+      assigneeEmail: 'sudha05@gmail.com',
+      priority: 'High',
+      status: 'Completed',
+      due_date: '2026-12-06',
+      estimated_hours: 9,
+      subtasks: ['Implement local queue storage', 'Resolve conflict timestamps'],
+    },
+    {
+      title: 'Set up automated rate limiting middleware',
+      description: 'Protect auth and task mutation endpoints against brute-force or burst traffic.',
+      projectName: 'Cloud Security & Audit',
+      assigneeEmail: 'sudha05@gmail.com',
+      priority: 'High',
+      status: 'Pending',
+      due_date: '2026-12-08',
+      estimated_hours: 5,
+      subtasks: ['Add per-IP auth throttling', 'Return structured 429 API error'],
+    },
+    {
+      title: 'Build pharmacy inventory REST endpoints',
+      description: 'Create endpoints to track medication stock levels and reorder thresholds.',
+      projectName: 'Hospital Management System',
+      assigneeEmail: 'sudha05@gmail.com',
+      priority: 'Medium',
+      status: 'In Progress',
+      due_date: '2026-12-15',
+      estimated_hours: 7,
+      subtasks: ['Add Zod payload validation', 'Add low-stock alert trigger'],
+    },
+    {
+      title: 'Add order invoice PDF summary endpoint',
+      description: 'Generate structured order summary payloads for completed e-commerce checkouts.',
+      projectName: 'E-Commerce Platform',
+      assigneeEmail: 'sudha05@gmail.com',
+      priority: 'Low',
+      status: 'Completed',
+      due_date: '2026-12-12',
+      estimated_hours: 4,
+      subtasks: [],
+    },
+    {
+      title: 'Design interactive mobile task swipe cards',
+      description: 'Create responsive task status cards with quick actions for touch screens.',
+      projectName: 'WorkSync Mobile App',
+      assigneeEmail: 'ashwin27@gmail.com',
+      priority: 'Medium',
+      status: 'In Progress',
+      due_date: '2026-12-07',
+      estimated_hours: 6,
+      subtasks: ['Verify accessible tap targets', 'Add Light & Dark mode states'],
+    },
+    {
+      title: 'Implement checkout promo code validation UI',
+      description: 'Display real-time coupon eligibility, discount preview, and error feedback.',
+      projectName: 'E-Commerce Platform',
+      assigneeEmail: 'ashwin27@gmail.com',
+      priority: 'Medium',
+      status: 'In Progress',
+      due_date: '2026-12-10',
+      estimated_hours: 5,
+      subtasks: ['Wire validation feedback banner', 'Add discount summary row'],
+    },
+    {
+      title: 'Run WCAG contrast & keyboard accessibility check',
+      description: 'Audit focus rings, tab order, and ARIA labels across core workspace views.',
+      projectName: 'Cloud Security & Audit',
+      assigneeEmail: 'ashwin27@gmail.com',
+      priority: 'Low',
+      status: 'Pending',
+      due_date: '2026-12-24',
+      estimated_hours: 4,
+      subtasks: ['Verify Escape key closes modals and drawer', 'Check dark mode contrast'],
+    },
+    {
+      title: 'Build dark theme heatmap widgets for reports',
+      description: 'Add compact weekly completion trend indicators matching the lavender/purple palette.',
+      projectName: 'Analytics Dashboard',
+      assigneeEmail: 'ashwin27@gmail.com',
+      priority: 'Low',
+      status: 'Completed',
+      due_date: '2026-12-05',
+      estimated_hours: 5,
+      subtasks: ['Verify chart tooltip colors', 'Test responsive grid resize'],
+    },
+    {
+      title: 'Review Q4 sprint capacity & release readiness',
+      description: 'Conduct cross-project milestone check across Engineering, Platform, and Design teams.',
+      projectName: 'Analytics Dashboard',
+      assigneeEmail: 'dhilip22@gmail.com',
+      priority: 'High',
+      status: 'In Progress',
+      due_date: '2026-12-09',
+      estimated_hours: 4,
+      subtasks: ['Review overdue tasks with owners', 'Approve December release schedule'],
+    },
+    {
+      title: 'Approve cloud security compliance checklist',
+      description: 'Sign off on database RLS coverage, environment hardening, and secret rotation policy.',
+      projectName: 'Cloud Security & Audit',
+      assigneeEmail: 'dhilip22@gmail.com',
+      priority: 'Medium',
+      status: 'Pending',
+      due_date: '2026-12-26',
+      estimated_hours: 3,
+      subtasks: ['Verify RLS policy test suite', 'Confirm backup schedule'],
+    },
   ];
 
   const { data: existingTasks } = await supabase
@@ -388,7 +549,7 @@ async function seedDatabase() {
   }
 
   console.log(
-    `Seed complete! 4 accounts ready, ${Object.keys(projectIdByName).length} projects, ${insertedTasksCount} new tasks inserted (10 total seeded tasks).`
+    `Seed complete! 4 accounts ready, ${Object.keys(projectIdByName).length} projects, ${insertedTasksCount} new tasks inserted (${seedTasks.length} total seeded tasks).`
   );
 }
 

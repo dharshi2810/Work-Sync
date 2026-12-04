@@ -1,16 +1,25 @@
 import { AuthSession, UserProfile, UserRole } from '../types';
-import { api, REFRESH_STORAGE_KEY, TOKEN_STORAGE_KEY } from './api';
+import { api, clearAuthTokens, saveAuthTokens, saveRememberedAccount } from './api';
 
 export const authService = {
-  async login(email: string, password: string, expectedRole?: UserRole) {
+  async login(
+    email: string,
+    password: string,
+    expectedRole?: UserRole,
+    rememberMe = true
+  ) {
     const res = await api.post<{
       success: boolean;
       data: { user: UserProfile; session: AuthSession };
     }>('/auth/login', { email, password, expectedRole });
 
     const { user, session } = res.data.data;
-    localStorage.setItem(TOKEN_STORAGE_KEY, session.accessToken);
-    localStorage.setItem(REFRESH_STORAGE_KEY, session.refreshToken);
+    saveAuthTokens(session.accessToken, session.refreshToken, rememberMe);
+    saveRememberedAccount({
+      email: user.email,
+      role: user.role,
+      fullName: user.full_name,
+    });
     return { user, session };
   },
 
@@ -23,8 +32,7 @@ export const authService = {
     try {
       await api.post('/auth/logout');
     } finally {
-      localStorage.removeItem(TOKEN_STORAGE_KEY);
-      localStorage.removeItem(REFRESH_STORAGE_KEY);
+      clearAuthTokens();
     }
   },
 };

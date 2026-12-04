@@ -160,13 +160,26 @@ export interface MemberDashboardData {
 
 export interface ReportsData {
   timeframe: string;
+  summary: {
+    totalProjects: number;
+    averageProjectCompletion: number;
+    totalTasks: number;
+    completedTasks: number;
+    pendingTasks: number;
+    inProgressTasks: number;
+    remainingTasks: number;
+    overallCompletionRate: number;
+  };
   projectProgress: Array<{
     id: string;
     name: string;
+    owner_name: string | null;
     progress: number;
     status: ProjectStatus;
+    due_date: string | null;
     total_tasks: number;
     completed_tasks: number;
+    pending_tasks: number;
   }>;
   taskStatus: {
     total: number;
@@ -185,7 +198,19 @@ export interface ReportsData {
     projects_count: number;
     tasks_count: number;
     completed_tasks_count: number;
+    pending_tasks_count: number;
     completion_rate: number;
+  }>;
+  recentActivities: ActivityItem[];
+  upcomingDeadlines: Array<{
+    id: string;
+    kind: 'project' | 'task';
+    title: string;
+    responsible_member: string | null;
+    project_name: string | null;
+    due_date: string;
+    status: string;
+    is_overdue: boolean;
   }>;
 }
 

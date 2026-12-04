@@ -17,23 +17,68 @@ export interface UpdateProfileInput {
 }
 
 export async function getProfileWithSummary(user: AuthUser) {
-  const [projects, tasks, activities] = await Promise.all([
+  const admin = getSupabaseAdmin();
+  const [projects, tasks, activities, profileRowRes, authUserRes] = await Promise.all([
     listProjects(user),
     listTasks(user),
     listRecentActivities(user),
+    admin.from('profiles').select('created_at').eq('id', user.id).single(),
+    admin.auth.admin.getUserById(user.id).catch(() => ({ data: { user: null } })),
   ]);
 
   const completedTasks = tasks.filter((t) => t.status === 'Completed').length;
+  const pendingTasks = tasks.filter((t) => t.status === 'Pending').length;
+  const inProgressTasks = tasks.filter((t) => t.status === 'In Progress').length;
   const completionRate = tasks.length > 0 ? Math.round((completedTasks / tasks.length) * 100) : 0;
+
+  const authUser = authUserRes?.data?.user ?? null;
+  const meta = (authUser?.user_metadata ?? {}) as Record<string, unknown>;
+  const rawSkills = Array.isArray(meta.skills)
+    ? meta.skills.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+    : typeof meta.skills === 'string' && meta.skills.trim()
+      ? meta.skills
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
 
   return {
     profile: user,
+    details: {
+      phone:
+        (authUser?.phone && authUser.phone.trim()) ||
+        (typeof meta.phone === 'string' && meta.phone.trim() ? meta.phone.trim() : null),
+      bio: typeof meta.bio === 'string' && meta.bio.trim() ? meta.bio.trim() : null,
+      skills: rawSkills,
+      experience:
+        typeof meta.experience === 'string' && meta.experience.trim()
+          ? meta.experience.trim()
+          : null,
+      memberSince: profileRowRes.data?.created_at ?? null,
+    },
     stats: {
       activeProjects: projects.length,
       assignedTasks: tasks.length,
       completedTasks,
+      pendingTasks,
+      inProgressTasks,
       completionRate,
     },
+    assignedProjects: projects.slice(0, 6).map((p) => ({
+      id: p.id,
+      name: p.name,
+      status: p.status,
+      progress: p.progress,
+      due_date: p.due_date,
+    })),
+    recentTasks: tasks.slice(0, 6).map((t) => ({
+      id: t.id,
+      title: t.title,
+      status: t.status,
+      priority: t.priority,
+      updated_at: t.updated_at || t.created_at,
+      project_name: t.project?.name || null,
+    })),
     recentActivities: activities.slice(0, 8),
   };
 }

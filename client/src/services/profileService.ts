@@ -1,14 +1,45 @@
-import { ActivityItem, ThemePreference, UserProfile } from '../types';
+import {
+  ActivityItem,
+  ProjectStatus,
+  TaskPriority,
+  TaskStatus,
+  ThemePreference,
+  UserProfile,
+} from '../types';
 import { api } from './api';
 
 export interface ProfileSummaryResponse {
   profile: UserProfile;
+  details?: {
+    phone: string | null;
+    bio: string | null;
+    skills: string[];
+    experience: string | null;
+    memberSince: string | null;
+  };
   stats: {
     activeProjects: number;
     assignedTasks: number;
     completedTasks: number;
+    pendingTasks?: number;
+    inProgressTasks?: number;
     completionRate: number;
   };
+  assignedProjects?: Array<{
+    id: string;
+    name: string;
+    status: ProjectStatus;
+    progress: number;
+    due_date: string | null;
+  }>;
+  recentTasks?: Array<{
+    id: string;
+    title: string;
+    status: TaskStatus;
+    priority: TaskPriority;
+    updated_at: string;
+    project_name: string | null;
+  }>;
   recentActivities: ActivityItem[];
 }
 
